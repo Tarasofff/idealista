@@ -1,0 +1,29 @@
+[
+  {
+    "type": "newDevelopments"
+  },
+  {
+    "type": "homes"
+  },
+  {
+    "type": "offices"
+  },
+  {
+    "type": "premises"
+  },
+  {
+    "type": "garages"
+  },
+  {
+    "type": "bedrooms"
+  },
+  {
+    "type": "lands"
+  },
+  {
+    "type": "storageRooms"
+  },
+  {
+    "type": "buildings"
+  }
+]

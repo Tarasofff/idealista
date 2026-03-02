@@ -1,0 +1,156 @@
+version: '3'
+
+services:
+  idealista_es_primary_data_parser:
+    container_name: idealista_es_primary_data_parser
+    image: idealista_es_primary_data_parser
+    build:
+      context: ../
+      dockerfile: ./docker/primary-data-parser/Dockerfile
+    env_file:
+      - ../environment/.env
+      - ../primary-data-parser/.env
+    volumes:
+      - ../primary-data-parser:/app/primary-data-parser
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - app-network
+
+  idealista_es_secondary_data_parser:
+    container_name: idealista_es_secondary_data_parser
+    image: idealista_es_secondary_data_parser
+    build:
+      context: ../
+      dockerfile: ./docker/secondary-data-parser/Dockerfile
+    env_file:
+      - ../environment/.env
+      - ../secondary-data-parser/.env
+    volumes:
+      - ../secondary-data-parser:/app/secondary-data-parser
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - app-network
+
+  idealista_es_history_parser:
+    container_name: idealista_es_history_parser
+    image: idealista_es_history_parser
+    build:
+      context: ../
+      dockerfile: ./docker/history-parser/Dockerfile
+    env_file:
+      - ../environment/.env
+      - ../history-parser/.env
+    volumes:
+      - ../history-parser:/app/history-parser
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - app-network
+
+  idealista_es_cdn_image:
+    container_name: idealista_es_cdn_image
+    image: idealista_es_cdn_image
+    build:
+      context: ../
+      dockerfile: ./docker/cdn-image/Dockerfile
+    env_file:
+      - ../environment/.env
+      - ../cdn-image/.env
+    volumes:
+      - ../cdn-image:/app/cdn-image
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - app-network
+
+  idealista_es_cdn_video:
+    container_name: idealista_es_cdn_video
+    image: idealista_es_cdn_video
+    build:
+      context: ../
+      dockerfile: ./docker/cdn-video/Dockerfile
+    env_file:
+      - ../environment/.env
+      - ../cdn-video/.env
+    volumes:
+      - ../cdn-video:/app/cdn-video
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - app-network 
+
+  idealista_es_locations_parser:
+    container_name: idealista_es_locations_parser
+    image: idealista_es_locations_parser
+    build:
+      context: ../
+      dockerfile: ./docker/locations-parser/Dockerfile
+    env_file:
+      - ../environment/.env
+      - ../locations-parser/.env
+    volumes:
+      - ../locations-parser:/app/locations-parser
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '50m'
+        max-file: 2
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+    networks:
+      - app-network  
+
+networks:
+  app-network:
+    driver: bridge
